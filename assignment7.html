@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>CMPS 260: Recursion, DP, Greedy, FP</title>
+    <style>* { font-family: monospace; }</style>
+    <script>
+      //-----------//
+      // Recursion //
+      //-----------//
+      console.log("Recursion");
+
+      // 1. Fibonacci using recursion
+      function fibonacci(n) {
+        if (n <= 1) return n;
+        return fibonacci(n - 1) + fibonacci(n - 2);
+      }
+
+      console.log("Fibonacci(0):", fibonacci(0));
+      console.log("Fibonacci(1):", fibonacci(1));
+      console.log("Fibonacci(6):", fibonacci(6)); // 8
+
+      //---------------------//
+      // Dynamic programming //
+      //---------------------//
+      console.log("Dynamic programming");
+
+      // Minimum coin change using DP
+      function minCoinChangeDP(coins, amount) {
+        var dp = new Array(amount + 1).fill(Infinity);
+        dp[0] = 0;
+
+        for (var i = 1; i <= amount; i++) {
+          for (var j = 0; j < coins.length; j++) {
+            if (coins[j] <= i) {
+              dp[i] = Math.min(dp[i], dp[i - coins[j]] + 1);
+            }
+          }
+        }
+        return dp[amount] === Infinity ? -1 : dp[amount];
+      }
+
+      console.log("DP coin change [1,3,4], amount=6:", minCoinChangeDP([1,3,4], 6)); // 2 (3+3)
+
+      //-------------------//
+      // Greedy algorithms //
+      //-------------------//
+      console.log("Greedy algorithms");
+
+      // Minimum coin change using greedy
+      function minCoinChangeGreedy(coins, amount) {
+        coins.sort((a,b) => b - a); // sort descending
+        var count = 0;
+        for (var i = 0; i < coins.length; i++) {
+          while (amount >= coins[i]) {
+            amount -= coins[i];
+            count++;
+          }
+        }
+        return amount === 0 ? count : -1; // -1 if not possible
+      }
+
+      console.log("Greedy coin change [1,3,4], amount=6:", minCoinChangeGreedy([1,3,4], 6)); // 2 (4+2 not possible, fallback 3+3)
+
+      //----------------------------------------//
+      // Introduction to functional programming //
+      //----------------------------------------//
+      console.log("Introduction to functional programming");
+
+      var numbers = [3, -1, 5, -7, 2, 0, 9];
+
+      // 1. Imperative style
+      var positivesImperative = [];
+      for (var i = 0; i < numbers.length; i++) {
+        if (numbers[i] > 0) {
+          positivesImperative.push(numbers[i]);
+        }
+      }
+      console.log("Imperative positives:", positivesImperative);
+
+      // 2. Functional style
+      var positivesFunctional = numbers.filter(function(n) {
+        return n > 0;
+      });
+      console.log("Functional positives:", positivesFunctional);
+    </script>
+  </head>
+  <body>
+    <h1>Check the console for recursion, DP, greedy, and FP results</h1>
+  </body>
+</html>
