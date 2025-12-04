@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>CMPS 260: Prototype Project</title>
+    <style>* { font-family: monospace; }</style>
+    <script>
+      console.log("Project");
+
+      // 1. Factorial using recursion
+      function MathTools() {}
+      MathTools.prototype.factorial = function(n) {
+        if (n <= 1) return 1;
+        return n * this.factorial(n - 1);
+      };
+
+      var tools = new MathTools();
+      console.log("Factorial(5):", tools.factorial(5)); // 120
+
+      // 2. Fibonacci sequence in an array
+      MathTools.prototype.fibonacciSequence = function(n) {
+        var seq = [];
+        function fib(k) {
+          if (k <= 1) return k;
+          return fib(k - 1) + fib(k - 2);
+        }
+        for (var i = 0; i < n; i++) {
+          seq.push(fib(i));
+        }
+        return seq;
+      };
+
+      console.log("Fibonacci sequence (first 8):", tools.fibonacciSequence(8));
+
+      // 3. Longest Common Subsequence (LCS) using DP
+      MathTools.prototype.longestCommonSubsequence = function(str1, str2) {
+        var m = str1.length, n = str2.length;
+        var dp = Array(m + 1).fill(null).map(() => Array(n + 1).fill(0));
+
+        for (var i = 1; i <= m; i++) {
+          for (var j = 1; j <= n; j++) {
+            if (str1[i - 1] === str2[j - 1]) {
+              dp[i][j] = dp[i - 1][j - 1] + 1;
+            } else {
+              dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]);
+            }
+          }
+        }
+        return dp[m][n];
+      };
+
+      console.log("LCS length of 'abcde' and 'ace':", tools.longestCommonSubsequence("abcde", "ace")); // 3
+
+      // 4. Sum array (imperative style)
+      function sumImperative(arr) {
+        var total = 0;
+        for (var i = 0; i < arr.length; i++) {
+          total += arr[i];
+        }
+        return total;
+      }
+
+      console.log("Sum imperative [1,2,3,4]:", sumImperative([1,2,3,4]));
+
+      // 5. Sum array (functional style)
+      function sumFunctional(arr) {
+        return arr.reduce((acc, val) => acc + val, 0);
+      }
+
+      console.log("Sum functional [1,2,3,4]:", sumFunctional([1,2,3,4]));
+
+      // 6. Project Euler Problem 14 (Collatz sequence)
+      MathTools.prototype.collatzLength = function(n) {
+        var length = 1;
+        while (n !== 1) {
+          if (n % 2 === 0) n = n / 2;
+          else n = 3 * n + 1;
+          length++;
+        }
+        return length;
+      };
+
+      MathTools.prototype.longestCollatzUnder = function(limit) {
+        var maxLength = 0;
+        var number = 0;
+        for (var i = 2; i <= limit; i++) {
+          var len = this.collatzLength(i);
+          if (len > maxLength) {
+            maxLength = len;
+            number = i;
+          }
+        }
+        return { number: number, length: maxLength };
+      };
+
+      // Test with smaller limit (e.g., 10000 instead of 1,000,000)
+      var result = tools.longestCollatzUnder(10000);
+      console.log("Longest Collatz under 10000:", result);
+    </script>
+  </head>
+  <body>
+    <h1>Check the console for factorial, Fibonacci, LCS, sums, and Collatz results</h1>
+  </body>
+</html>
